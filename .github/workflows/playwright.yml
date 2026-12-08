@@ -5,7 +5,7 @@ on:
     branches:
       - main
       - cqc_ui_automation
-
+      
   workflow_dispatch:
     inputs:
       file_name:
@@ -21,11 +21,20 @@ jobs:
       - name: Create text file
         run: | 
           echo "Hello World!" > ${{ inputs.file_name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: text-artifact
+          path: ${{ inputs.file_name }}
         
   read-file:
     runs-on: ubuntu-latest
     needs: create-file
 
     steps:
+      - name: Download file
+        uses: actions/download-artifact@v4
+        with:
+          name: text-artifact
+
       - name: Show the text file
         run: cat ${{ inputs.file_name }}
