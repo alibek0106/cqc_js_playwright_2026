@@ -5,7 +5,7 @@ on:
     branches:
       - main
       - cqc_ui_automation
-      
+
   workflow_dispatch:
     inputs:
       file_name:
@@ -27,10 +27,5 @@ jobs:
     needs: create-file
 
     steps:
-      - name: Download file
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ inputs.file_name }}
-
       - name: Show the text file
         run: cat ${{ inputs.file_name }}
