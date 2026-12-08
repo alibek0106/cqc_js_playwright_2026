@@ -1,6 +1,11 @@
 name: Create text file
 
 on: 
+  push:
+    branches:
+      - main
+      - cqc_ui_automation
+      
   workflow_dispatch:
     inputs:
       file_name:
